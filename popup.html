@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      padding: 16px;
+      background: #0d1117;
+      color: #c9d1d9;
+    }
+    h1 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #f0f6fc;
+    }
+    .status {
+      font-size: 13px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: #161b22;
+      border: 1px solid #30363d;
+    }
+    .status.error {
+      border-color: #f85149;
+      color: #f85149;
+    }
+    .status.success {
+      border-color: #3fb950;
+      color: #3fb950;
+    }
+    .options {
+      margin-bottom: 12px;
+    }
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+    .options input[type="checkbox"] {
+      accent-color: #58a6ff;
+    }
+    button {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #21262d;
+      color: #c9d1d9;
+      transition: background 0.15s;
+      margin-bottom: 6px;
+    }
+    button:hover { background: #30363d; }
+    button.primary {
+      background: #238636;
+      border-color: #2ea043;
+      color: #fff;
+    }
+    button.primary:hover { background: #2ea043; }
+    .preview {
+      margin-top: 10px;
+      max-height: 250px;
+      overflow-y: auto;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 12px;
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+      display: none;
+    }
+    .not-pr {
+      text-align: center;
+      padding: 20px 0;
+      color: #8b949e;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>PR Review → Markdown</h1>
+
+  <div id="content">
+    <div class="options">
+      <label>
+        <input type="checkbox" id="groupByFile" checked>
+        Group comments by file
+      </label>
+    </div>
+
+    <button class="primary" id="extractBtn">Extract Review Comments</button>
+    <button id="copyBtn" style="display:none">Copy to Clipboard</button>
+    <button id="previewToggle" style="display:none">Toggle Preview</button>
+
+    <div class="status" id="status" style="display:none"></div>
+    <pre class="preview" id="preview"></pre>
+  </div>
+
+  <div id="notPr" class="not-pr" style="display:none">
+    Navigate to a GitHub Pull Request to use this extension.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
